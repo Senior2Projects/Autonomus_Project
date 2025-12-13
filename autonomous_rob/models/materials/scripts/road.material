@@ -1,0 +1,16 @@
+material Custom/DualLaneRoad
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture road_texture.png
+        filtering anisotropic
+        max_anisotropy 16
+        scale 0.04 1.0
+      }
+    }
+  }
+}

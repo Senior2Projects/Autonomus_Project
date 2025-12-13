@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+<!-- 
+<gazebo>
+  <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="gz_ros2_control-system">
+    <parameters>$(find autonomous_rob)/config/ros2_control.yaml</parameters>
+  </plugin>
+</gazebo> -->
+
+ <gazebo>
+  <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+    <parameters>$(find autonomous_rob)/config/ros2_control.yaml</parameters>
+  </plugin>
+</gazebo>
+
+<gazebo>
+  <plugin filename="gz-sim-sensors-system"
+          name="gz::sim::systems::Sensors">
+    <render_engine>ogre2</render_engine>
+  </plugin>
+</gazebo>
+
+<gazebo reference="base_link">
+  <material>Gazebo/Blue</material>
+</gazebo>
+
+<gazebo reference="BR_link">
+  <material>Gazebo/Grey</material>
+</gazebo>
+
+<gazebo reference="BL_link">
+  <material>Gazebo/Grey</material>
+</gazebo>
+
+<gazebo reference="FR_link">
+  <material>Gazebo/Grey</material>
+</gazebo>
+
+<gazebo reference="FL_link">
+  <material>Gazebo/Grey</material>
+</gazebo>
+
+
+ <gazebo reference="Camera_link">
+  <sensor name="camera1" type="camera">
+    <update_rate>30</update_rate>
+    <camera>
+      <horizontal_fov>1.3962634</horizontal_fov>
+      <image>
+        <width>800</width>
+        <height>800</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.02</near>
+        <far>300</far>
+      </clip>
+    </camera>
+
+    <always_on>true</always_on>
+    <visualize>true</visualize>
+  </sensor>
+</gazebo>
+
+
+<gazebo reference="Ultrasonic_link">
+  <sensor name="ultrasonic_sensor" type="gpu_lidar">
+    <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.2</min_angle>
+            <max_angle>0.2</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>12</max>
+        </range>
+      </ray>
+  </sensor>
+</gazebo>
+
+
+</robot>

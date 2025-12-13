@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot name="autonomousrob" xmlns:xacro="http://ros.org/wiki/xacro">
+  
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0178293944095884 -2.65304545663536E-05 -0.0058846598509088"
+        rpy="0 0 0" />
+      <mass
+        value="0.323214121472346" />
+      <inertia
+        ixx="0.000537472640729757"
+        ixy="3.29569683394598E-07"
+        ixz="4.64452982146237E-05"
+        iyy="0.00133456241142605"
+        iyz="-1.19183672924273E-07"
+        izz="0.00163077393091325" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="blue">
+        <color
+          rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="BR_link">
+    <inertial>
+      <origin
+        xyz="-9.5997E-08 0.011294 7.1845E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.031057" />
+      <inertia
+        ixx="1.4076E-05"
+        ixy="6.8681E-10"
+        ixz="2.6505E-12"
+        iyy="2.3506E-05"
+        iyz="7.6439E-10"
+        izz="1.4076E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/BR_link.STL" />
+      </geometry>
+      <material
+        name="red">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/BR_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_joint"
+    type="continuous">
+    <origin
+      xyz="-0.087309 -0.078441 -0.02032"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="BR_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="BL_link">
+    <inertial>
+      <origin
+        xyz="7.55175522115792E-08 -0.0112940612913106 -9.31354813271668E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.0310566241509103" />
+      <inertia
+        ixx="1.40761736385729E-05"
+        ixy="-7.3715606317417E-10"
+        ixz="3.49549045961267E-12"
+        iyy="2.3505777214873E-05"
+        iyz="-7.15963139484969E-10"
+        izz="1.40761521263072E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/BL_link.STL" />
+      </geometry>
+      <material
+        name="orange">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/BL_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_joint"
+    type="continuous">
+    <origin
+      xyz="-0.087309 0.078439 -0.02032"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="BL_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="FR_link">
+    <inertial>
+      <origin
+        xyz="5.14887859015545E-08 0.0112940612913104 -1.08286764666232E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0310566241509097" />
+      <inertia
+        ixx="1.40761588421405E-05"
+        ixy="-9.63778575004659E-10"
+        ixz="1.05635614302782E-11"
+        iyy="2.35057772148725E-05"
+        iyz="-3.56557340121004E-10"
+        izz="1.40761669227391E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/FR_link.STL" />
+      </geometry>
+      <material
+        name="yellow">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/FR_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FR_joint"
+    type="continuous">
+    <origin
+      xyz="0.025573 -0.078441 -0.02032"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="FR_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="FL_link">
+    <inertial>
+      <origin
+        xyz="4.80486166409833E-08 -0.0112940612913108 1.09856492791494E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0310566241509059" />
+      <inertia
+        ixx="1.40761595160363E-05"
+        ixy="9.74542503915135E-10"
+        ixz="-1.07972304552066E-11"
+        iyy="2.350577721487E-05"
+        iyz="-3.25989549819473E-10"
+        izz="1.40761662488405E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/FL_link.STL" />
+      </geometry>
+      <material
+        name="green">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/FL_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_joint"
+    type="continuous">
+    <origin
+      xyz="0.025573 0.078439 -0.02032"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="FL_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="Camera_link">
+    <inertial>
+      <origin
+        xyz="-0.0134966034319366 3.23964232151752E-06 -0.000145340408730155"
+        rpy="0 0 0" />
+      <mass
+        value="0.00437048706337058" />
+      <inertia
+        ixx="2.00759897090575E-07"
+        ixy="6.50212330650483E-11"
+        ixz="-1.60413196617745E-09"
+        iyy="1.97182905527526E-07"
+        iyz="-3.01472252009747E-10"
+        izz="1.92357757643041E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/Camera_link.STL" />
+      </geometry>
+      <material
+        name="indigo">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/Camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Camera_joint"
+    type="fixed">
+    <origin
+      xyz="0.10135 -5.2836E-05 0.057051"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Camera_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Ultrasonic_link">
+    <inertial>
+      <origin
+        xyz="0.00166742317065394 0.000114981327526742 0.00102531803232053"
+        rpy="0 0 0" />
+      <mass
+        value="0.00301631536047493" />
+      <inertia
+        ixx="6.03544607309346E-07"
+        ixy="4.64724701284652E-12"
+        ixz="-3.11764449314861E-09"
+        iyy="1.20713790410369E-07"
+        iyz="-1.84559790399591E-11"
+        izz="5.50717311547165E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/Ultrasonic_link.STL" />
+      </geometry>
+      <material
+        name="violet">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://autonomous_rob/meshes/Ultrasonic_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Ultrasonic_joint"
+    type="fixed">
+    <origin
+      xyz="0.10213 -0.00011683 -0.019899"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Ultrasonic_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+<xacro:include filename="$(find autonomous_rob)/urdf/autonomous_rob.gazebo.xacro" />
+
+<ros2_control name="RobotSystem" type="system">
+  <hardware>
+    <plugin>ign_ros2_control/IgnitionSystem</plugin>
+ </hardware>
+    <joint name="BR_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="BL_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="FR_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="FL_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+  </ros2_control>
+
+</robot>

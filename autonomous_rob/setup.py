@@ -38,6 +38,7 @@ setup(
     'console_scripts': [
         'move_robot = autonomous_rob.move_robot:main',
         'phase2_node = autonomous_rob.phase2_node:main',
+        'drift_node = autonomous_rob.drift_node:main',
          ],
     },
 )

@@ -3,13 +3,14 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, TimerAction, SetEnvironmentVariable, DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution  
 from launch_ros.actions import Node
 import xacro
 
 def generate_launch_description():
     pkg_name = 'autonomous_rob'
     pkg_share = get_package_share_directory(pkg_name)
+    world_file_name = LaunchConfiguration('world')
 
     xacro_file = os.path.join(pkg_share, 'urdf', 'autonomous_rob.urdf.xacro')
     rviz_config_file = os.path.join(pkg_share, 'rviz', 'view_robot.rviz')
@@ -17,6 +18,7 @@ def generate_launch_description():
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
     install_dir = os.path.dirname(pkg_share)
+    
 
     # Process xacro to get robot_description
     doc = xacro.process_file(xacro_file)
@@ -24,20 +26,16 @@ def generate_launch_description():
 
     # Set GZ resource path so models/meshes are found
     gazebo_resource_path = SetEnvironmentVariable(name='GZ_SIM_RESOURCE_PATH', value=install_dir)
+    world_path = PathJoinSubstitution([pkg_share,'worlds',world_file_name])
     declare_use_sim_time_cmd = DeclareLaunchArgument(name='use_sim_time', default_value='true')
-
-    world = os.path.join(
-        get_package_share_directory('autonomous_rob'),
-        'worlds',
-        'project_world.sdf'
-    )
+    declare_world_cmd = DeclareLaunchArgument(name='world', default_value='project_world.sdf')
 
     # Launch gz-sim (ros_gz_sim) 
     gazebo_server = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([
             os.path.join(get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
         ]),
-        launch_arguments={'gz_args': f"-r {world}"}.items()
+        launch_arguments={'gz_args': [LaunchConfiguration('gz_args_prefix', default='-r '), world_path]}.items()
     )
 
     # bridge clock

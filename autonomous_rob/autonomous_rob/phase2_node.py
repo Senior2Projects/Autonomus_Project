@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image, LaserScan
@@ -120,7 +122,7 @@ class Phase2Node(Node):
         current_time = self.get_clock().now().nanoseconds / 1e9
         elapsed = current_time - self.state_start_time
 
-        # === STATE MACHINE ===
+        # STATE MACHINE 
 
         # 1. FOLLOW LANE 1
         if self.state == STATE_FOLLOW_LANE_1:
